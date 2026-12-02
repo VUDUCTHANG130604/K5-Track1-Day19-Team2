@@ -11,7 +11,7 @@
 | Chặng | Đầu ra | Trạng thái |
 |---|---|---|
 | 1. Khoá giả thuyết | [Hypothesis Problem + bằng chứng + ẩn số](Chang1-KhoaGiaThuyet.md) | ✅ Qua Gate 1 |
-| 2. Chọn ba Solution Options | Option A/B/C + Comparison Contract | ⏳ |
+| 2. Chọn ba Solution Options | [Option A/B/C + Comparison Contract + Distance Check](Chang2-SolutionOptions.md) | ✅ Qua Gate 2 về thiết kế |
 | 3. Human–AI Design pass | Human–AI Decision Table | ⏳ |
 | 4. Build ba micro-prototype | 3 prototype | ⏳ |
 | 5. Chuẩn bị test | Test Prompt + Observation Focus | ⏳ |
