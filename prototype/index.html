@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Săn vé · Màn bắt đầu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">✈ Đặt vé · TP.HCM → Hà Nội</span>
+    <span class="opt-badge">Bản thử nghiệm</span>
+    <span></span>
+  </header>
+  <main class="wrap" style="max-width:760px">
+    <section class="card">
+      <h2>Chào bạn!</h2>
+      <p>Bạn sẽ thử <b>3 phương án</b> đặt vé máy bay. Cả ba phương án bắt đầu từ <b>cùng một tình huống</b>.</p>
+      <p>Hãy làm như bạn đang đặt vé thật. Không có đáp án đúng hay sai. Nếu được, bạn vừa làm vừa nói ra điều mình đang nghĩ.</p>
+      <p class="muted">Mọi chuyến bay, giá vé và thanh toán đều là giả lập, không có tiền thật.</p>
+    </section>
+
+    <section class="card">
+      <h3>Chọn thứ tự thử</h3>
+      <p class="muted">Người điều phối chọn trước khi đưa máy cho người thử.</p>
+      <div class="order-list">
+        <a class="btn" data-order="ABC" href="#">Người thử 1 · A → B → C</a>
+        <a class="btn" data-order="BCA" href="#">Người thử 2 · B → C → A</a>
+        <a class="btn" data-order="CAB" href="#">Người thử 3 · C → A → B</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Mở riêng từng phương án</h3>
+      <a class="btn ghost" data-opt="A" href="#">Phương án A</a>
+      <a class="btn ghost" data-opt="B" href="#">Phương án B</a>
+      <a class="btn ghost" data-opt="C" href="#">Phương án C</a>
+      <p style="margin-top:12px">
+        <label><input type="checkbox" id="notes"> Hiện ghi chú người điều phối (chỉ dùng khi chuẩn bị, tắt trước khi người thử cầm máy)</label>
+      </p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var box = document.getElementById('notes');
+      box.checked = new URLSearchParams(location.search).get('notes') === '1';
+      function update() {
+        var n = box.checked ? '&notes=1' : '';
+        document.querySelectorAll('[data-order]').forEach(function (a) {
+          var o = a.dataset.order;
+          a.href = 'app.html?opt=' + o[0] + '&order=' + o + '&i=0' + n;
+        });
+        document.querySelectorAll('[data-opt]').forEach(function (a) {
+          a.href = 'app.html?opt=' + a.dataset.opt + n;
+        });
+      }
+      box.addEventListener('change', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
