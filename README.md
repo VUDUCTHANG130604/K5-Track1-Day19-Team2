@@ -26,3 +26,43 @@
 **Ẩn số trọng tâm cho buổi thử:** Khi có dự báo giá, có thông báo khi giá chạm ngưỡng hoặc có chỗ được giữ 15 phút, người đi có chịu chờ thay vì chốt ngay không, và họ trao quyền cho AI đến mức nào?
 
 Chi tiết: [Chang1-KhoaGiaThuyet.md](Chang1-KhoaGiaThuyet.md) · AI hỗ trợ: [ai-support-log.md](ai-support-log.md)
+
+---
+
+## 4. Đóng góp của từng thành viên
+
+### Bùi Mạnh Linh (2A202603539)
+
+*Linh tự viết đoạn đóng góp: option phụ trách, phần đóng góp vào Human–AI Decision Table, việc hỗ trợ đồng đội.*
+
+Sản phẩm Linh làm (đối chiếu với [ai-support-log.md](ai-support-log.md)):
+- Chặng 1: [Hypothesis Problem](Chang1-KhoaGiaThuyet.md)
+- Chặng 3: [Human–AI Decision Table](Chang3-HumanAIDesign.md)
+- Chặng 4: mã nguồn 3 micro-prototype trong [prototype/](prototype/)
+- Chặng 6: điều phối 2 phiên thử P01, P02 và viết phiếu ghi [prototype-feedback-2A202603539.md](prototype-feedback-2A202603539.md)
+
+### Vũ Đức Thắng (2A202603601)
+
+*Thắng điền.*
+
+---
+
+## 5. Dữ liệu kiểm thử & Bài học
+
+### Phiên do Linh điều phối (P01, P02)
+
+Chi tiết: [prototype-feedback-2A202603539.md](prototype-feedback-2A202603539.md)
+
+| | P01 (A → B → C) | P02 (B → C → A) |
+|---|---|---|
+| **Có chờ không?** | A, B: không, mua V01 1.750.000 đ lúc 19:00 vì “đang gấp”. C: có, cấp quyền giữ chỗ và mua V02 1.590.000 đ | B: bật theo dõi, chờ tới khi có thông báo rồi mua V02. C: cấp quyền giữ chỗ, chờ tới khi được giữ rồi mua V02. A: mua V01 1.750.000 đ |
+| **Breakdown chính** | Sau khi cấp quyền ở C: “Rồi sao nữa ta?”. Nhớ thời hạn giữ là 10 phút (thực tế 15) | “Cái AI giữ chỗ, nó là chỗ trên máy bay đúng không?” |
+| **Option chọn** | B, nhưng ở lượt B không bật theo dõi | A, “đỡ thao tác hơn”, dù ở B và C đã mua được giá rẻ hơn |
+| **Next Change đề xuất từ phiên** | Sau khi cấp quyền ở C, hiện trạng thái “Đang theo dõi V02 · sẽ giữ khi ≤ 1.600.000 đ · giữ 15 phút, chưa trừ tiền” | Ở màn kết quả, hiện “Rẻ hơn 160.000 đ so với giá lúc 19:00” |
+
+### Phiên do Thắng điều phối (P03)
+
+
+### Tổng hợp 3 phiên, Next Change và Still Unproven
+
+Xem [Chang6-KiemThuVaNextChange.md](Chang6-KiemThuVaNextChange.md#4-group-feedback-synthesis-20-phút-điền-sau-3-phiên) *(cả nhóm hoàn thiện sau phiên P03)*.

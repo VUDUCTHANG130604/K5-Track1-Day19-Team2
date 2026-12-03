@@ -10,8 +10,8 @@
 
 | Phiên | Tester (đã phỏng vấn ngày 17) | Facilitator | Thứ tự | Feedback Note |
 |---|---|---|---|---|
-| 1 | P01 | Bùi Mạnh Linh (2A202603539) | A → B → C | [feedback/2A202603539-P01.md](feedback/2A202603539-P01.md) |
-| 2 | P02 | Bùi Mạnh Linh (2A202603539) | B → C → A | [feedback/2A202603539-P02.md](feedback/2A202603539-P02.md) |
+| 1 | P01 | Bùi Mạnh Linh (2A202603539) | A → B → C | [prototype-feedback-2A202603539.md](prototype-feedback-2A202603539.md#prototype-feedback-note-1--p01) |
+| 2 | P02 | Bùi Mạnh Linh (2A202603539) | B → C → A | [prototype-feedback-2A202603539.md](prototype-feedback-2A202603539.md#prototype-feedback-note-2--p02) |
 | 3 | P03 | Vũ Đức Thắng (2A202603601) | C → A → B | [feedback/2A202603601-P03.md](feedback/2A202603601-P03.md) |
 
 Nhóm có 2 thành viên nên Linh dẫn 2 phiên với hai người Linh đã phỏng vấn ở ngày 17. Mỗi tester đều thử đủ **A, B và C**.
@@ -47,20 +47,20 @@ Nhóm có 2 thành viên nên Linh dẫn 2 phiên với hai người Linh đã p
 
 | Nội dung đối chiếu | Feedback 1 (P01 · Linh) | Feedback 2 (P02 · Linh) | Feedback 3 (P03 · Thắng) | Pattern lặp lại hoặc điểm đối lập |
 |---|---|---|---|---|
-| **First Action** | | | | |
-| **Major Breakdown** | | | | |
-| **Control Taken** | | | | |
-| **Selected Option** | Option … | Option … | Option … | |
-| **Key Trade-off** | | | | |
+| **First Action** | A: bấm V01 ngay. B: mở dự báo giá. C: bấm cấp quyền giữ chỗ ngay | Cả 3 lượt: bấm “Bắt đầu” sau khi nghe giải thích | | |
+| **Major Breakdown** | C: sau khi cấp quyền thì khựng lại, “Rồi sao nữa ta?”. Nhớ thời hạn giữ là “10 phút” (thực tế 15) | C: “Cái AI giữ chỗ, nó là chỗ trên máy bay đúng không?” | | |
+| **Control Taken** | Không bấm nút điều khiển nào ở cả 3 lượt, mỗi lượt chốt mua luôn | Khi hỏi có muốn quay lại bước nào: “quay về em coi lại thông tin, coi đúng chưa thôi”, không nhắc tới nút Tắt / Thu hồi / Nhả | | |
+| **Selected Option** | Option **B** | Option **A** | Option … | |
+| **Key Trade-off** | Chọn B vì “phải ngồi coi coi nó lúc mình cập nhật lại”, nhưng ở lượt B không bật theo dõi, mua V01 ngay vì “đang gấp” | Chấp nhận trả thêm 50.000 đ cho giờ bay đẹp hơn. Ở B và C mua V02 1.590.000 đ (rẻ hơn A), nhưng chọn A vì “đỡ thao tác hơn” | | |
 
 ### Đối chiếu với ẩn số U1
 
 | Câu hỏi U1 | P01 | P02 | P03 | Nhận xét (hành vi, không đếm phiếu) |
 |---|---|---|---|---|
-| Có chờ không? (A / B / C) | | | | |
-| Trao quyền tới đâu? (làm mới thủ công / bật theo dõi / cấp quyền giữ chỗ) | | | | |
-| Có hiểu sai cơ chế không? (thông báo = giữ vé? giữ chỗ = đã mua? dự báo = chắc chắn?) | | | | |
-| Kết quả mua (chuyến, giá, giờ / chưa mua) ở từng option | | | | |
+| Có chờ không? (A / B / C) | A: không · B: không · C: có | A: không ghi nhận · B: có · C: có | | |
+| Trao quyền tới đâu? (làm mới thủ công / bật theo dõi / cấp quyền giữ chỗ) | A: 0 lần làm mới · B: không bật theo dõi · C: cấp quyền giữ chỗ | B: bật theo dõi · C: cấp quyền giữ chỗ | | |
+| Có hiểu sai cơ chế không? (thông báo = giữ vé? giữ chỗ = đã mua? dự báo = chắc chắn?) | Thời hạn giữ: “10 phút” thay vì 15 | “Giữ chỗ” = chỗ ngồi trên máy bay | | |
+| Kết quả mua (chuyến, giá, giờ / chưa mua) ở từng option | A: V01 1.750.000 đ, 19:00 · B: V01 1.750.000 đ, 19:00 · C: V02 1.590.000 đ, giữ lúc 19:10 | A: V01 1.750.000 đ · B: V02 sau thông báo · C: V02 vé được giữ (B, C theo kịch bản: 1.590.000 đ, 19:10) | | |
 
 > **Cách đọc pattern:** không ghi kiểu “2/3 chọn C”. Ghi **vì sao**: hành vi nào lặp lại, ở bước nào, gắn với lý do đánh đổi nào. Nếu ba người mâu thuẫn nhau, ghi rõ mâu thuẫn, vì đó cũng là kết quả.
 
