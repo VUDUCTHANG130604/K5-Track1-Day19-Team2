@@ -18,15 +18,15 @@ Nguồn Parking Lot nằm ở mục 2 của README ngày 17.
 
 ## 2. Comparison Contract
 
-### 70% Invariants
+### Những thành tố giữ nguyên (70% Invariants)
 
-| Thành phần | Quyết định chung cho A, B và C |
-|---|---|
-| **Target User** | Người tự đặt vé máy bay cho mình, ưu tiên chi phí trong các khung giờ phù hợp lịch. |
-| **Situation** | Tối thứ Năm lúc 19:00, người đi tìm một vé một chiều từ TP.HCM đến Hà Nội để đi thi lúc 13:00 thứ Bảy. Có thể khởi hành tối thứ Sáu từ 18:00 đến 22:00 hoặc sáng thứ Bảy từ 06:00, và phải đến Hà Nội chậm nhất 10:30 thứ Bảy. Ngân sách tối đa 1.850.000 đ, giá mong muốn 1.600.000 đ. Người đi tự quyết và có thể mua ngay. |
-| **Task** | Chọn vé khớp lịch, cân nhắc mua ngay hay chờ giá tốt hơn, rồi quyết định có xác nhận mua trước 20:00 thứ Năm hay không. |
-| **Desired Outcome** | Xác nhận mua giả lập một vé đúng chặng, hợp khung giờ, đến đúng hạn và có tổng giá không vượt 1.850.000 đ trước 20:00. Chờ giá, bật theo dõi và giữ chỗ là các bước trung gian. Nếu kết thúc mà chưa mua, ghi nhận lựa chọn và lý do. |
-| **Content / Data Fixture** | Cùng màn hình mở đầu, bảng chuyến bay, tùy chọn xem dự báo, mốc cập nhật giá và nút mua ngay. Mỗi lượt bắt đầu lại ở 19:00 với cùng các dữ liệu dưới đây. |
+| Thành phần giữ nguyên | Mô tả quy định cụ thể | Quyết định thống nhất chung cho cả 3 Option (A / B / C) |
+|---|---|---|
+| **Target User (Người dùng mục tiêu)** | Cùng đối tượng thử và cùng vai trong cả ba phương án. | Người tự đặt vé máy bay cho mình và ưu tiên chi phí trong các khung giờ hợp lịch. Mỗi người thử cả A, B và C trong vai một hành khách có toàn quyền quyết định mua. |
+| **Situation (Bối cảnh phát sinh)** | Cùng chặng đi, thời điểm xem vé, ràng buộc lịch trình và ngân sách. | Lúc 19:00 thứ Năm, người đi tìm vé một chiều TP.HCM–Hà Nội để đi thi lúc 13:00 thứ Bảy. Có thể khởi hành tối thứ Sáu từ 18:00 đến 22:00 hoặc sáng thứ Bảy từ 06:00 và phải đến trước hoặc đúng 10:30 thứ Bảy. Ngân sách tối đa 1.850.000 đ, giá mong muốn 1.600.000 đ. |
+| **Task (Nhiệm vụ cần thực hiện)** | Giao cùng một nhiệm vụ, để người thử tự chọn cách thao tác. | Chọn chuyến khớp lịch, cân nhắc mua ngay hay chờ giá tốt hơn và quyết định có xác nhận mua trước 20:00 thứ Năm hay không. |
+| **Desired Outcome (Kết quả mong đợi)** | Áp dụng cùng một chuẩn hoàn thành nhiệm vụ. | Xác nhận mua giả lập một vé đúng chặng, đúng khung giờ, đến chậm nhất 10:30 thứ Bảy và tổng giá không vượt 1.850.000 đ trước 20:00 thứ Năm. Nếu kết thúc khi chưa mua, ghi lại quyết định của người thử và lý do họ nêu, nếu có. |
+| **Content / Data Fixture (Dữ liệu thử nghiệm mẫu)** | Dùng cùng dữ liệu đầu vào, trạng thái ban đầu và nhịp cập nhật. | Cùng màn hình mở đầu, bốn chuyến bay, diễn biến giá công khai, tùy chọn xem dự báo và mua ngay. Mỗi lượt đặt lại đồng hồ về 19:00 và dùng cùng tốc độ mô phỏng đến 20:00. |
 
 ### Dữ liệu giả lập dùng chung
 
@@ -39,21 +39,28 @@ Một hành khách, giờ địa phương, tổng giá đã gồm thuế phí. M
 | V03 | Thứ Bảy 09:10 – 11:20 | 1.390.000 đ | 4 | Đến sau 10:30 thứ Bảy. |
 | V04 | Thứ Sáu 20:00 – 22:10 | 1.930.000 đ | 6 | Vượt ngân sách. |
 
-- **Dự báo khi được yêu cầu lúc mở bài.** “Một chuyến hợp lịch có thể xuống gần 1.600.000 đ trước 20:00. Giá có thể giữ nguyên hoặc tăng.” Đây là đầu ra AI giả lập dùng chung.
-- **19:10.** Tổng giá V02 giảm còn 1.590.000 đ và đủ điều kiện chạm ngưỡng. A thấy giá này khi tự kiểm tra lại. B nhận thông báo nếu đã bật theo dõi. C nhận thông báo kèm chỗ giữ đến 19:25 nếu đã cấp quyền và giữ chỗ thành công.
-- **19:18.** Giá công khai của V02 tăng lên 1.890.000 đ. Chỗ đã giữ thành công ở C vẫn có giá 1.590.000 đ đến 19:25. Giá các chuyến khác giữ nguyên trong kịch bản.
-- **19:25 và 20:00.** Chỗ giữ tự nhả lúc 19:25 nếu người đi chưa xác nhận mua. V01 vẫn là lựa chọn phù hợp trước khi bài thử kết thúc lúc 20:00.
+- **Dự báo AI giả lập khi được yêu cầu lúc mở bài.** “Một chuyến hợp lịch có thể xuống gần 1.600.000 đ trước 20:00. Giá có thể giữ nguyên hoặc tăng.”
+- **19:10.** Giá công khai của V02 giảm còn 1.590.000 đ, đạt ngưỡng mong muốn.
+- **19:18.** Giá công khai của V02 tăng lên 1.890.000 đ. Giá các chuyến khác giữ nguyên.
+- **20:00.** Bài thử kết thúc. Trước mốc này, V01 vẫn là lựa chọn hợp lịch và ngân sách ở mức 1.750.000 đ.
 
-### 30% Variables across A/B/C
+### Những thành tố khác biệt (30% Variables across A/B/C)
 
-| Tiêu chí | A — Tự quyết với dự báo | B — Theo dõi và báo giá | C — Tự giữ chỗ trong 15 phút |
+| Tiêu chí phân kỳ | Option A — Tự quyết với dự báo | Option B — Theo dõi và báo giá | Option C — Tự giữ chỗ trong 15 phút |
 |---|---|---|---|
-| **Solution Mechanism** | **Tự trị thấp.** Người đi tự so sánh và theo dõi giá. Dự báo theo yêu cầu hỗ trợ quyết định mua hay chờ. | **Tự trị trung bình.** Hệ thống theo dõi thay người đi và báo khi có chuyến hợp lịch với tổng giá ≤ 1.600.000 đ. | **Tự trị cao.** Khi đủ điều kiện như B và nhà cung cấp hỗ trợ, hệ thống tự giữ một chỗ trong 15 phút theo quyền đã được cấp. |
-| **User Action** | So sánh chuyến, có thể xem dự báo, tự làm mới giá nếu chờ và xác nhận mua vé đã chọn. | Bật hoặc tắt theo dõi, mở cảnh báo, kiểm tra lại giá và xác nhận mua nếu vẫn phù hợp. | Duyệt hoặc thu hồi quyền giữ chỗ, xem chuyến và giá đã giữ, rồi xác nhận mua, nhả chỗ hoặc chờ hết hạn. |
-| **AI Action** | Trả dự báo khi người đi yêu cầu. | Có dự báo theo yêu cầu như A. Tác vụ theo dõi và gửi cảnh báo chạy bằng luật khớp chặng, giờ, hạn đến và ngưỡng giá. | Có dự báo theo yêu cầu như A. Tác vụ giữ chỗ chạy theo cùng luật, kiểm tra quyền, hỗ trợ từ nhà cung cấp và tình trạng chỗ, rồi báo giá và hạn giữ. |
-| **Trigger** | Người đi bấm xem dự báo hoặc chủ động kiểm tra lại bảng giá. | Người đi bật theo dõi. Hệ thống gửi thông báo khi giá vé đủ điều kiện chạm ngưỡng trước 20:00. | Người đi cấp quyền giữ chỗ trong phạm vi đã chọn. Hệ thống gửi yêu cầu giữ khi giá chạm ngưỡng và chuyến đủ điều kiện giữ, sau đó báo kết quả. |
-| **Primary Trade-off** | Chủ động chọn lúc kiểm tra và mua, đổi lại có thể bỏ lỡ giá giảm giữa hai lần xem. | Bớt kiểm tra thủ công, đổi lại giá và chỗ có thể thay đổi trước khi mở thông báo. | Có thời gian xem lại ở mức giá đã giữ, đổi lại phải cấp quyền trước và quyết định trong thời hạn 15 phút. |
-| **Giả thuyết giải pháp** | Dự báo theo yêu cầu giúp người đi tự cân nhắc việc chờ mà vẫn kiểm soát từng bước. | Giao việc theo dõi cho hệ thống giúp người đi sẵn sàng chờ hơn khi họ vẫn trực tiếp chọn và mua vé. | Giữ chỗ có giới hạn giúp người đi sẵn sàng chờ hơn nếu họ chấp nhận cấp quyền và vẫn có thể bỏ chỗ. |
+| **Solution Mechanism (Cơ chế vận hành)** | **Tự trị thấp.** Người đi tự so sánh và theo dõi giá, với dự báo hỗ trợ quyết định mua hay chờ. | **Tự trị trung bình.** Hệ thống theo dõi thay người đi và báo khi có chuyến hợp lịch với tổng giá từ 1.600.000 đ trở xuống. | **Tự trị cao.** Hệ thống tự giữ một chỗ trong 15 phút khi vé hợp lịch, đạt ngưỡng giá và nhà cung cấp hỗ trợ. |
+| **User Action (Người dùng làm gì?)** | So sánh chuyến, tự làm mới bảng giá nếu chờ và xác nhận mua vé đã chọn. | Bật hoặc tắt theo dõi, mở cảnh báo, kiểm tra giá hiện hành và xác nhận mua nếu phù hợp. | Cấp hoặc thu hồi quyền giữ chỗ, xem chuyến và giá đã giữ, rồi xác nhận mua, nhả chỗ hoặc để hết hạn. |
+| **AI Action (AI làm gì?)** | AI hiển thị dự báo khi người đi yêu cầu. Việc theo dõi giá do người đi thực hiện. | Ngoài dự báo theo yêu cầu, hệ thống tự theo dõi và gửi thông báo theo luật khớp chặng, giờ, hạn đến và ngưỡng giá. | Ngoài dự báo theo yêu cầu, hệ thống dùng cùng luật, kiểm tra quyền và tình trạng chỗ, tự giữ chỗ nếu đủ điều kiện rồi báo giá và hạn giữ. |
+| **Trigger (Điểm kích hoạt)** | Người đi bấm xem dự báo. Để cập nhật giá, họ chủ động làm mới bảng chuyến. | Người đi bật theo dõi. Một vé đúng tiêu chí đạt ngưỡng trước 20:00 sẽ kích hoạt thông báo. | Người đi cấp quyền giữ chỗ. Một vé đúng tiêu chí đạt ngưỡng, còn chỗ và hỗ trợ giữ sẽ kích hoạt yêu cầu giữ trong phạm vi đã duyệt. |
+| **Primary Trade-off (Sự đánh đổi chính)** | Chủ động chọn lúc kiểm tra và mua, đổi lại có thể bỏ lỡ giá giảm giữa hai lần xem. | Bớt kiểm tra thủ công, đổi lại giá và chỗ có thể thay đổi trước khi mở thông báo. | Có thời gian xem lại ở mức giá đã giữ, đổi lại phải cấp quyền trước và quyết định trong thời hạn 15 phút. |
+
+**Ba giả thuyết giải pháp cần kiểm tra**
+
+- **A.** Dự báo theo yêu cầu đủ để người đi chọn chờ và tự quay lại kiểm tra giá.
+- **B.** Người đi sẵn sàng chờ khi có thể giao việc canh giá cho hệ thống và tự kiểm tra trước khi mua.
+- **C.** Người đi sẵn sàng cấp quyền giữ chỗ để có thời gian quyết định ở mức giá đã giữ và có thể nhả chỗ.
+
+Khi V02 giảm giá lúc 19:10, A thấy giá mới khi tự kiểm tra, B nhận báo giá nếu đã bật theo dõi, còn C nhận kết quả giữ chỗ nếu đã cấp quyền. Nếu C giữ thành công tại mốc này, vé giữ có giá 1.590.000 đ đến 19:25. Sau thời điểm đó, chỗ tự nhả nếu chưa xác nhận mua.
 
 Ở cả ba phương án, **người đi quyết định mua và xác nhận cuối cùng**. A và B mua theo giá hiện hành lúc xác nhận. Trong C, quyền chỉ bao gồm giữ một chỗ trong 15 phút cho chuyến khớp chặng, giờ khởi hành, hạn đến và ngưỡng giá đã duyệt. Nếu yêu cầu giữ thất bại hoặc hết hạn, C hiển thị trạng thái và đưa người đi về bảng giá hiện hành để tự chọn.
 

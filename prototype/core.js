@@ -65,8 +65,12 @@
     return list[0];
   }
 
-  function refresh() {
+  function refresh({ automatic = false } = {}) {
     S.seenStep = S.step;
+    if (automatic) {
+      log('Hệ thống làm mới bảng giá');
+      return;
+    }
     const f = cheapestFit(S.step);
     S.checks.push({ t: api.now(), id: f.id, price: api.price(f) });
     log('Làm mới bảng giá');
@@ -181,7 +185,9 @@
         <td>${f.dep} → ${f.arr}</td>
         <td class="num">${fmt(api.price(f, S.seenStep))}</td>
         <td>${f.seats}</td>
-        <td><button class="btn small" data-act="select" data-id="${f.id}">Chọn</button></td>
+        <td>${f.seats > 0
+          ? `<button class="btn small" data-act="select" data-id="${f.id}">Chọn</button>`
+          : '<span class="muted">Hết chỗ</span>'}</td>
       </tr>`).join('');
     return `<section class="card">
       <div class="table-head">
@@ -211,6 +217,7 @@
     const cur = api.price(f);
     const hold = Opt.holdFor ? Opt.holdFor(f.id, api) : null;
     const pay = hold ? hold.price : cur;
+    const soldOut = !hold && f.seats <= 0;
     const fits = api.fits(f);
     const inBudget = pay <= FX.budget;
     let change = '';
@@ -234,7 +241,8 @@
           <li class="${fits ? '' : 'no'}">${fits ? 'Hợp khung giờ và đến trước 10:30 thứ Bảy' : 'Không hợp khung giờ hoặc đến sau 10:30 thứ Bảy'}</li>
           <li class="${inBudget ? '' : 'no'}">${inBudget ? 'Trong ngân sách 1.850.000 đ' : 'Vượt ngân sách 1.850.000 đ'}</li>
         </ul>
-        <button class="btn" data-act="buy">Xác nhận mua · ${fmt(pay)}</button>
+        ${soldOut ? '<p class="banner warn">Chuyến bay đã hết chỗ.</p>' : ''}
+        <button class="btn" data-act="buy"${soldOut ? ' disabled' : ''}>Xác nhận mua · ${fmt(pay)}</button>
         <button class="btn ghost" data-act="back">← Về bảng giá</button>
         <p class="muted">Mua giả lập, không trừ tiền thật.</p>
       </section>`;
@@ -329,8 +337,10 @@
     },
     back() { S.view = 'main'; log('Quay lại bảng giá'); },
     buy() {
+      if (S.view !== 'confirm') return;
       const f = api.flight(S.sel);
       const hold = Opt.holdFor ? Opt.holdFor(f.id, api) : null;
+      if (!hold && f.seats <= 0) return;
       S.outcome = { type: 'buy', id: f.id, price: hold ? hold.price : api.price(f), at: api.now(), viaHold: !!hold };
       log(`Xác nhận mua ${f.id} · ${fmt(S.outcome.price)}`);
       if (Opt.onBuy) Opt.onBuy(api);

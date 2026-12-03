@@ -45,10 +45,12 @@ Thêm `&notes=1` vào link để hiện **ghi chú người điều phối** ở
 | Màn | Chung cho A/B/C | Khác biệt |
 |---|---|---|
 | **1. Common Context** | Tình huống (tối thứ Năm 19:00, đi thi 13:00 thứ Bảy, đến trước 10:30, ngân sách 1.850.000 đ, quyết định trước 20:00) + nhiệm vụ + nút “Bắt đầu” | Không |
-| **2. Critical Interaction** | Đồng hồ mô phỏng, “⏩ Chờ thêm” (19:00 → 19:10 → 19:18 → 19:25 → 20:00), bảng 4 chuyến (giá chỉ đổi khi bấm “↻ Làm mới giá”), dự báo AI theo yêu cầu | **A:** Sổ kiểm tra giá. **B:** Bật theo dõi + thông báo 19:10. **C:** Cấp quyền + tự giữ V02 lúc 19:10, giữ đến 19:25 |
+| **2. Critical Interaction** | Đồng hồ mô phỏng, “⏩ Chờ thêm” (19:00 → 19:10 → 19:18 → 19:25 → 20:00), bảng 4 chuyến, nút “↻ Làm mới giá” và dự báo AI theo yêu cầu | **A:** Sổ kiểm tra giá. **B:** Bật theo dõi + thông báo 19:10. **C:** Cấp quyền + kiểm tra còn chỗ trước khi giữ. Giá trên bảng tự cập nhật nếu giữ thất bại hoặc hết hạn. |
 | **3. Result / User Decision** | Màn xác nhận: giá tham chiếu so với giá hiện hành, cảnh báo khi giá đổi, checklist khung giờ và ngân sách, “Xác nhận mua” / “← Về bảng giá”. Màn kết quả: mua gì, giá nào, lúc nào, hoặc hết giờ chưa mua | **C:** thêm ô “Giá đang giữ cho bạn” và mua theo giá giữ |
 
-**Điểm phục hồi hiển thị:** Đóng dự báo · ← Về bảng giá · Làm mới giá (cả ba) · Tắt theo dõi + Hoàn tác 5 giây · Bỏ qua thông báo (B) · Thu hồi quyền + Hoàn tác · Nhả chỗ ngay · tự nhả 19:25 + Làm mới giá (C).
+Chặng bay, khung ngày, hạn đến và ngân sách được điền sẵn cho cả ba phương án. Người thử có thể chỉnh ngưỡng giá ở B và C.
+
+**Điểm phục hồi hiển thị:** Đóng dự báo · ← Về bảng giá · Làm mới giá (cả ba) · Tắt theo dõi + Hoàn tác 5 giây · Bỏ qua thông báo (B) · Thu hồi quyền + Hoàn tác · Nhả chỗ ngay · thông báo hết hạn và quay về bảng giá đã cập nhật (C).
 **Reset:** nút “↺ Làm lại phương án này” và “⌂ Màn bắt đầu” có ở mọi màn. Trạng thái không lưu, tải lại là về 19:00.
 **Nhật ký thao tác:** cuối mỗi phương án có khung thu gọn “Nhật ký thao tác (dành cho người điều phối)”, ghi theo giờ mô phỏng. Dùng làm dữ kiện hành vi cho Feedback Note, không thay cho quan sát trực tiếp.
 
@@ -91,7 +93,7 @@ Ghi chú này cũng hiện trong prototype khi thêm `&notes=1`.
 **We expect the tester to:**
 - Đọc checklist phạm vi quyền và tự quyết có cấp quyền giữ chỗ không.
 - Nếu cấp quyền rồi chờ: thấy “Đã giữ chỗ V02 · 1.590.000 đ” lúc 19:10, mở và xác nhận mua.
-- Hoặc nhả chỗ / để hết hạn lúc 19:25 rồi quay về bảng giá (V01 vẫn còn).
+- Có thể nhả chỗ hoặc để hết hạn lúc 19:25. Nếu đang xác nhận mua vé giữ khi hết hạn, người thử thấy thông báo chưa thanh toán và quay về bảng giá đã cập nhật (V01 vẫn còn).
 
 **Watch for:**
 - Có đọc checklist (không trừ tiền, không tự mua) trước khi cấp quyền không? Do dự bao lâu?
@@ -103,12 +105,14 @@ Ghi chú này cũng hiện trong prototype khi thêm `&notes=1`.
 
 ## 5. Kiểm tra trước khi test
 
-Các luồng dưới đây đã được bấm tự động trên trình duyệt (Playwright) và cho kết quả đúng kịch bản:
+Bảng ghi kết quả kiểm tra bằng Playwright và các ca kiểm tra hồi quy bằng JavaScript sau khi sửa Option C.
 
 | Luồng | Kết quả |
 |---|---|
 | C: cấp quyền → chờ 19:10 → giữ V02 → chờ 19:18 → xem → mua | Mua V02 1.590.000 đ (giá công khai lúc đó 1.890.000 đ), ghi “dùng chỗ đã giữ” |
-| C: cấp quyền → chờ tới 19:25 | Chỗ tự nhả, banner “Không trừ tiền”, Làm mới giá → về bảng, tới 20:00 hiện “chưa mua” |
+| C: cấp quyền → chờ tới 19:25 | Chỗ tự nhả, hiện “Bạn chưa thanh toán” và bảng giá cập nhật. Tới 20:00 hiện “chưa mua”. |
+| C: mở xác nhận V02 khi đang giữ → chờ tới 19:25 ngay trên màn xác nhận | Quay về bảng giá cập nhật với thông báo hết hạn. Muốn mua theo giá hiện hành phải chọn vé và xác nhận lại. |
+| C: thử với dữ liệu V02 còn 0 chỗ → cấp quyền → chờ tới 19:10 | Báo giữ thất bại vì V02 hết chỗ. V01 vẫn chọn được ở bảng giá. |
 | B: bật → tắt → Hoàn tác → chờ 19:10 → chờ 19:18 → mở thông báo | Cảnh báo “đã tăng 300.000 đ… vượt ngân sách”, về bảng → mua V01 1.750.000 đ |
 | A: xem dự báo → chờ 2 lần không làm mới → chọn V02 | Cảnh báo “đã tăng 90.000 đ”, Sổ kiểm tra ghi các lần làm mới, tới 20:00 hiện “chưa mua” |
 | Chuyển phương án theo thứ tự (CAB, BCA) | Nút “Sang phương án tiếp theo” đúng option, phương án cuối về màn bắt đầu |

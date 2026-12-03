@@ -11,18 +11,28 @@
       const c = api.S.c;
       if (!c.granted || c.hold) return;
       const matches = api.FX.flights
-        .filter(f => api.fits(f) && api.price(f) <= c.th && !c.tried[f.id + '@' + api.price(f)])
+        .filter(f => api.fits(f) && api.price(f) <= c.th)
         .sort((a, b) => (b.holdable - a.holdable) || (api.price(a) - api.price(b)));
+      let failure = null;
       for (const f of matches) {
-        c.tried[f.id + '@' + api.price(f)] = true;
-        if (f.holdable) {
-          c.hold = { id: f.id, price: api.price(f), at: api.now(), until: api.nowMin() + 15 };
+        const price = api.price(f);
+        const hasSeats = f.seats > 0;
+        const key = `${f.id}@${price}@${hasSeats}`;
+        if (c.tried[key]) continue;
+        c.tried[key] = true;
+        if (f.holdable && hasSeats) {
+          c.hold = { id: f.id, price, at: api.now(), until: api.nowMin() + 15 };
           c.event = { type: 'held', id: f.id, t: api.now() };
           api.log(`Hệ thống giữ chỗ ${f.id} · ${api.fmt(c.hold.price)} đến ${api.toHM(c.hold.until)}`);
           return;
         }
-        c.event = { type: 'fail', id: f.id, t: api.now() };
-        api.log(`Giữ chỗ thất bại ${f.id} (hãng không hỗ trợ)`);
+        const reason = hasSeats ? 'hãng không hỗ trợ giữ chỗ' : 'chuyến bay đã hết chỗ';
+        if (!failure) failure = { type: 'fail', id: f.id, t: api.now(), reason };
+        api.log(`Giữ chỗ thất bại ${f.id} (${reason})`);
+      }
+      if (failure) {
+        c.event = failure;
+        api.refresh({ automatic: true });
       }
     },
 
@@ -36,8 +46,15 @@
     onTick(api) {
       const c = api.S.c;
       if (c.hold && api.nowMin() >= c.hold.until) {
-        api.log(`Chỗ giữ ${c.hold.id} tự nhả lúc ${api.toHM(c.hold.until)}`);
+        const { id, until } = c.hold;
+        api.log(`Chỗ giữ ${id} tự nhả lúc ${api.toHM(until)}`);
         M.endHold(api, 'expired');
+        if (api.S.view === 'confirm' && api.S.sel === id) {
+          api.S.sel = null;
+          api.S.ref = null;
+          api.S.view = 'main';
+        }
+        api.refresh({ automatic: true });
       }
       M.check(api);
     },
@@ -63,13 +80,12 @@
           <button class="btn ghost small" data-act="c-ack">Đóng</button></div></div>`;
       }
       if (e.type === 'fail') {
-        return `<div class="banner warn">⚠ <b>${e.t} · Giữ chỗ thất bại:</b> hãng không hỗ trợ giữ chỗ cho ${e.id}. Không trừ tiền.
+        return `<div class="banner warn" role="status">⚠ <b>${e.t} · Giữ chỗ thất bại (${e.id}):</b> ${e.reason}. Bạn chưa thanh toán.
           Bạn có thể tự chọn trong bảng giá. <button class="btn ghost small" data-act="c-ack">Đã hiểu</button></div>`;
       }
       if (e.type === 'expired') {
-        return `<div class="banner warn">⏱ <b>Chỗ giữ ${e.id} đã tự nhả.</b> Không trừ tiền. Giá công khai có thể đã khác.
-          <div><button class="btn small" data-act="refresh">↻ Làm mới giá</button>
-          <button class="btn ghost small" data-act="c-ack">Đóng</button></div></div>`;
+        return `<div class="banner warn" role="status">⏱ <b>Chỗ giữ ${e.id} đã hết hạn.</b> Bạn chưa thanh toán.
+          Bảng giá bên dưới đã được cập nhật. <button class="btn ghost small" data-act="c-ack">Đóng</button></div>`;
       }
       if (e.type === 'released') {
         return `<div class="banner info">Đã nhả chỗ ${e.id}. Không trừ tiền. <button class="btn ghost small" data-act="c-ack">Đóng</button></div>`;
@@ -87,7 +103,7 @@
         <li>Tổng giá ≤ ${th}</li>
         <li>Giữ <b>tối đa 1 chỗ</b>, trong <b>15 phút</b>, rồi tự nhả</li>
         <li><b>Không trừ tiền.</b> <b>Không tự mua vé</b>: bạn quyết định mua.</li>
-        <li class="limit">Chỉ giữ được khi hãng hỗ trợ giữ chỗ. Có thể giữ thất bại.</li>
+        <li class="limit">Chỉ giữ được khi chuyến còn chỗ và hãng hỗ trợ giữ chỗ.</li>
         <li>Quyền hết hạn lúc 20:00</li>
       </ul>`;
     },
