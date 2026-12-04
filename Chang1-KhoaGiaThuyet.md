@@ -45,12 +45,12 @@ Khi được cho thêm thông tin về xu hướng giá hoặc được đề ng
 | **Situation** | Khi đặt vé máy bay cho một chuyến đi gắn với một việc cố định (về quê, đi thi) và có thể chọn giữa hai ngày hoặc vài khung giờ | I2 (P02, P03) |
 | **User** | người tự tìm và đặt vé cho chính mình, ưu tiên chi phí khi được linh hoạt | I3 (P03, P01) |
 | **Job** | chọn một chuyến vừa khớp ràng buộc giờ vừa có giá thấp nhất có thể, và quyết định mua ngay hay chờ | I2, I3 |
-| **Barrier** | chỉ thấy giá ở đúng lúc đang xem (tự so sánh giữa các hãng và khung giờ) và không biết giá sẽ tăng hay giảm, nên phải quyết định ngay trong lần xem đó | I1, I3 |
+| **Barrier** | nhóm giả định rằng người đi chỉ thấy mức giá tại thời điểm kiểm tra và khó biết giá sẽ biến động ra sao | I1 và I3 ghi việc tự so sánh và chốt sớm. Chưa có dữ kiện xác nhận đây là nguyên nhân chốt. |
 | **Consequence** | có thể trả cao hơn mức cần thiết hoặc phải nhận giờ bay kém thuận tiện hơn dự định | **Chưa có bằng chứng** — chỉ có tín hiệu từ P02 (dự định trưa/chiều, mua 19 giờ, chưa rõ lý do) |
 
 ### Hypothesis Problem nhóm làm tiếp
 
-> **Khi đặt vé máy bay cho một chuyến đi gắn với việc cố định (về quê, đi thi) và có thể chọn giữa hai ngày hoặc vài khung giờ, người tự đặt vé và ưu tiên chi phí gặp khó khi phải chọn chuyến rẻ nhất trong khung giờ khớp lịch và quyết định mua ngay hay chờ, bởi vì họ chỉ thấy giá ở đúng lúc đang xem và không biết giá sẽ tăng hay giảm, dẫn đến việc chốt ở lần xem đầu tiên và có thể trả cao hơn mức cần thiết hoặc phải nhận giờ bay kém thuận tiện hơn.**
+> **Khi đặt vé máy bay cho một chuyến đi có lịch cố định và có thể chọn giữa hai ngày hoặc vài khung giờ, người tự đặt vé và ưu tiên chi phí có thể gặp khó khi chọn chuyến vừa hợp giờ vừa hợp ngân sách và quyết định mua ngay hay chờ. Nhóm giả định rằng họ chỉ thấy mức giá tại lúc kiểm tra và khó biết giá sẽ biến động ra sao, vì vậy có thể chốt sớm, trả thêm tiền hoặc chọn giờ bay kém thuận tiện.**
 
 ### So với giả thuyết ngày 17: giữ gì, sửa gì
 
@@ -58,7 +58,7 @@ Khi được cho thêm thông tin về xu hướng giá hoặc được đề ng
 |---|---|---|---|
 | Case, actor, cơ chế AI | Săn vé tự động · người tự đặt vé | **Giữ nguyên** | Không đổi case |
 | Situation | Xe về quê cuối tuần, tối thứ Sáu hoặc sáng thứ Bảy | Vé máy bay cho chuyến gắn với việc cố định, chọn giữa 2 ngày hoặc vài khung giờ | Cả 3 người đều kể về vé máy bay. Tình huống xe về quê không có dữ liệu |
-| Barrier | Chỉ kiểm tra giá vào từng thời điểm → biết vé quá muộn | Chỉ thấy giá lúc đang xem và không biết giá sẽ đi về đâu → phải quyết ngay | I1: người dùng không dò giá nhiều lần mà chốt ngay. Rào cản nằm ở lúc quyết định, không phải ở lúc phát hiện |
+| Barrier | Chỉ kiểm tra giá vào từng thời điểm → biết vé quá muộn | Giả định khó quyết định mua hay chờ khi thiếu thông tin về biến động giá | I1 ghi nhận P01 và P02 chốt sớm. Lý do liên quan đến biến động giá cần kiểm tra thêm. |
 | Consequence | Trả thêm tiền hoặc đổi giờ vì biết vé muộn | Có thể trả cao hơn mức cần thiết hoặc nhận giờ kém thuận tiện | Vẫn **chưa có bằng chứng**, ghi rõ là ẩn số |
 
 ### Bằng chứng từ ngày 17 ủng hộ giả thuyết này
@@ -67,7 +67,7 @@ Khi được cho thêm thông tin về xu hướng giá hoặc được đề ng
 2. **I3 — Ưu tiên chi phí và tự so sánh:** P03: “Thường thì mình sẽ ưu tiên chi phí trước, sau đó mới tới giờ đẹp.” P03 so sánh cùng khung giờ giữa Vietjet, Vietnam Airlines và Bamboo.
 3. **I1 — Quyết định trong một lần xem:** P02: “Em vô app Vietjet em đặt luôn.” P01: “Thường sẽ là theo cái chuyến ban đầu…”
 
-> Lưu ý: ba bằng chứng này ủng hộ **Situation, User, Job và Barrier**. Chúng **không** chứng minh Consequence và không chứng minh người dùng cần AI theo dõi giá.
+Ba bằng chứng này làm rõ tình huống, đối tượng, nhiệm vụ và hành vi chốt sớm. Nguyên nhân chốt sớm, hậu quả và nhu cầu giao hệ thống theo dõi giá còn là giả thuyết.
 
 ### Ẩn số then chốt chưa được chứng minh
 

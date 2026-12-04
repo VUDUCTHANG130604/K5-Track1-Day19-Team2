@@ -10,9 +10,9 @@ Prototype dùng HTML/CSS/JS thuần, không cần backend, API hay đăng nhập
 
 | Cách mở | Lệnh / đường link |
 |---|---|
-| Chạy trên máy | Trong thư mục `prototype/`: `python -m http.server 8000` → mở `http://localhost:8000/` |
+| Chạy trên máy | Từ thư mục chứa README, chạy `python -m http.server 8000 --bind 127.0.0.1` và [mở màn bắt đầu](http://127.0.0.1:8000/prototype/). |
 | Mở file trực tiếp | Nhấp đúp `prototype/index.html` (Chrome/Edge) |
-| Link công khai | GitHub Pages của repo nhóm → `.../prototype/` *(bật ở Settings → Pages, điền link sau khi bật)* |
+| Link công khai | Bản này được hoàn thiện trên máy. Xem [link chạy và trạng thái truy cập](prototype-link.md). |
 
 **Màn bắt đầu** (`index.html`) cho chọn thứ tự thử theo tester:
 
@@ -37,8 +37,8 @@ Thêm `&notes=1` vào link để hiện **ghi chú người điều phối** ở
 
 | Thành viên | Phụ trách |
 |---|---|
-| Bùi Mạnh Linh (2A202603539) | ……… |
-| Vũ Đức Thắng (2A202603601) | ……… |
+| Bùi Mạnh Linh (2A202603539) | Dựng ba micro-prototype và ghi chú điều phối. [AI support log](ai-support-log.md) |
+| Vũ Đức Thắng (2A202603601) | Được phân công điều phối P03. Phần prototype phụ trách chờ Thắng xác nhận. [Phân công kiểm thử](Chang5-KichBanTest.md#1-phân-công-phiên-thử) |
 
 ## 3. Ba màn hình của mỗi option
 
@@ -46,11 +46,12 @@ Thêm `&notes=1` vào link để hiện **ghi chú người điều phối** ở
 |---|---|---|
 | **1. Common Context** | Tình huống (tối thứ Năm 19:00, đi thi 13:00 thứ Bảy, đến trước 10:30, ngân sách 1.850.000 đ, quyết định trước 20:00) + nhiệm vụ + nút “Bắt đầu” | Không |
 | **2. Critical Interaction** | Đồng hồ mô phỏng, “⏩ Chờ thêm” (19:00 → 19:10 → 19:18 → 19:25 → 20:00), bảng 4 chuyến, nút “↻ Làm mới giá” và dự báo AI theo yêu cầu | **A:** Sổ kiểm tra giá. **B:** Bật theo dõi + thông báo 19:10. **C:** Cấp quyền + kiểm tra còn chỗ trước khi giữ. Giá trên bảng tự cập nhật nếu giữ thất bại hoặc hết hạn. |
-| **3. Result / User Decision** | Màn xác nhận: giá tham chiếu so với giá hiện hành, cảnh báo khi giá đổi, checklist khung giờ và ngân sách, “Xác nhận mua” / “← Về bảng giá”. Màn kết quả: mua gì, giá nào, lúc nào, hoặc hết giờ chưa mua | **C:** thêm ô “Giá đang giữ cho bạn” và mua theo giá giữ |
+| **3. Result / User Decision** | Màn xác nhận có giá tham chiếu, giá hiện hành, cảnh báo giá đổi, điều kiện giờ và ngân sách. Màn kết quả ghi riêng mua vé, chủ động kết thúc chưa mua và hết giờ chưa mua. | **C:** thêm ô “Giá đang giữ cho bạn” và mua theo giá giữ |
 
 Chặng bay, khung ngày, hạn đến và ngân sách được điền sẵn cho cả ba phương án. Người thử có thể chỉnh ngưỡng giá ở B và C.
 
 **Điểm phục hồi hiển thị:** Đóng dự báo · ← Về bảng giá · Làm mới giá (cả ba) · Tắt theo dõi + Hoàn tác 5 giây · Bỏ qua thông báo (B) · Thu hồi quyền + Hoàn tác · Nhả chỗ ngay · thông báo hết hạn và quay về bảng giá đã cập nhật (C).
+**Kết thúc lượt** — Người thử có thể chủ động dừng chưa mua ở bất kỳ mốc giờ nào trên bảng giá hoặc màn xác nhận. Lượt ở C tự nhả vé đang giữ nếu người thử dừng.
 **Reset:** nút “↺ Làm lại phương án này” và “⌂ Màn bắt đầu” có ở mọi màn. Trạng thái không lưu, tải lại là về 19:00.
 **Nhật ký thao tác:** cuối mỗi phương án có khung thu gọn “Nhật ký thao tác (dành cho người điều phối)”, ghi theo giờ mô phỏng. Dùng làm dữ kiện hành vi cho Feedback Note, không thay cho quan sát trực tiếp.
 
@@ -117,6 +118,8 @@ Bảng ghi kết quả kiểm tra bằng Playwright và các ca kiểm tra hồi
 | A: xem dự báo → chờ 2 lần không làm mới → chọn V02 | Cảnh báo “đã tăng 90.000 đ”, Sổ kiểm tra ghi các lần làm mới, tới 20:00 hiện “chưa mua” |
 | Chuyển phương án theo thứ tự (CAB, BCA) | Nút “Sang phương án tiếp theo” đúng option, phương án cuối về màn bắt đầu |
 
+**Kiểm tra bản cập nhật bằng Chrome headless** — Đã chạy A/B/C theo cả ba thứ tự, kiểm tra Reset, A làm mới và mua, B hoàn tác và quay lại khi giá tăng, C mua ở giá giữ và xử lý hết hạn. Sau khi nhả ở C, bảng hiện đúng mốc 19:18. Cấp quyền lại tại 19:10 tiếp tục đánh giá V02 còn đạt ngưỡng. Chủ động dừng chưa mua có trạng thái và nhật ký riêng, đồng thời nhả vé đang giữ ở C.
+
 **Kiểm tra chéo nội bộ (phút 65–75), nhóm tự điền:**
 
 | Người bấm thử | Option | Lỗi / chỗ nghẽn | Đã sửa? |
@@ -132,11 +135,17 @@ Bảng ghi kết quả kiểm tra bằng Playwright và các ca kiểm tra hồi
 
 | Tiêu chí | Đạt? | Căn cứ |
 |---|---|---|
-| Tự vận hành (self-guided) | ✅ | Màn bối cảnh nêu nhiệm vụ và cách dùng “Chờ thêm”. Mọi nút có nhãn tiếng Việt |
+| Hướng dẫn trên màn hình | ✅ Về kỹ thuật | Màn bối cảnh nêu nhiệm vụ và cách dùng “Chờ thêm”. Luồng tự thử của người ngoài nhóm được kiểm tra riêng. |
 | Cùng xuất phát điểm | ✅ | Cùng màn bối cảnh, cùng dữ liệu 19:00, cùng bảng chuyến ở A/B/C |
-| Nội dung chân thực | ✅ | Chặng, giờ bay, giá, thuế phí, số chỗ thực tế. Không Lorem Ipsum |
+| Nội dung chân thực | ✅ | Dữ liệu giả lập có chặng, giờ bay, tổng giá gồm thuế phí và số chỗ phù hợp với tình huống. |
 | Điểm phục hồi hiển thị | ✅ | Xem mục 3 |
 | Đường Reset | ✅ | “↺ Làm lại phương án này” + “⌂ Màn bắt đầu” ở mọi màn |
-| Người lạ tự hoàn thành A → B → C và quay về màn đầu | ⏳ | Cần một người ngoài nhóm bấm thử trước Chặng 6 |
+| Người ngoài nhóm tự hoàn thành A → B → C và quay về màn đầu | ⏳ | Phiếu P01 ghi đã thử A → B → C và có hỏi về C. Chưa xác nhận được một lượt hoàn thành và quay về màn đầu mà không cần hướng dẫn. |
 
-**→ Sẵn sàng về kỹ thuật.** Gate 4 chỉ đóng hẳn khi có một người ngoài nhóm tự bấm hết A → B → C mà không cần ai giải thích.
+### Ghi nhận lượt tự thử
+
+Có thể cho người ngoài nhóm tự thử trên máy này để kiểm tra khả năng tự thao tác. Chỉ đưa màn bắt đầu và yêu cầu thử lần lượt A → B → C rồi quay về màn đầu. Ghi những lần người thử cần hướng dẫn hoặc bấm hộ. Khi có link công khai, mở lại link trong cửa sổ riêng tư để xác nhận người nhận truy cập được.
+
+| Ngày thử · người ngoài nhóm | Link đã mở | Hoàn thành A/B/C | Tự quay về màn đầu | Hướng dẫn hoặc bấm hộ |
+|---|---|---|---|---|
+| Chờ ghi nhận lượt thật | | | | |

@@ -4,7 +4,7 @@
 (function () {
   const M = {
     init(api) {
-      api.S.c = { granted: false, th: api.FX.target, grantedAt: null, hold: null, tried: {}, event: null, used: false };
+      api.S.c = { granted: false, th: api.FX.target, hold: null, tried: {}, event: null, used: false };
     },
 
     check(api) {
@@ -65,8 +65,11 @@
       return { price: c.hold.price, until: api.toHM(c.hold.until) };
     },
 
-    onBuy(api) {
-      if (api.S.c.hold && api.S.outcome.viaHold) M.endHold(api, null);
+    onFinish(api) {
+      if (api.S.c.hold) {
+        if (!api.S.outcome.viaHold) api.log(`Nhả chỗ ${api.S.c.hold.id} khi kết thúc lượt`);
+        M.endHold(api, null);
+      }
     },
 
     banner(api) {
@@ -131,7 +134,8 @@
       if (c.granted) {
         return `<section class="card">
           <h3>Giữ chỗ tự động</h3>
-          <div class="status on">● Đã cấp quyền lúc ${c.grantedAt} · đang chờ giá chạm ngưỡng</div>
+          <div class="status on" role="status">Đang theo dõi vé đến ${api.fmt(c.th)}.</div>
+          <p>Khi có vé phù hợp, hệ thống giữ vé ở mức giá đó trong 15 phút. Bạn xác nhận thì mới mua.</p>
           ${M.scope(api, true)}
           <button class="btn danger" data-act="c-revoke">Thu hồi quyền giữ chỗ</button>
         </section>`;
@@ -148,7 +152,8 @@
     actions: {
       'c-grant'(el, api) {
         const c = api.S.c;
-        c.granted = true; c.grantedAt = api.now(); c.event = null;
+        c.granted = true; c.event = null;
+        c.tried = {};
         api.log(`Cấp quyền giữ chỗ · ngưỡng ${api.fmt(c.th)}`);
         M.check(api);
       },
@@ -178,6 +183,7 @@
         if (!window.confirm(`Nhả chỗ ${c.hold.id} giá ${api.fmt(c.hold.price)}? Bạn sẽ không giữ được mức giá này nữa.`)) return;
         api.log(`Nhả chỗ ${c.hold.id}`);
         M.endHold(api, 'released');
+        api.refresh({ automatic: true });
       },
       'c-ack'(el, api) {
         api.S.c.event = null;

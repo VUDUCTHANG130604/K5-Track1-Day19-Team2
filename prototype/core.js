@@ -146,7 +146,10 @@
     const next = last ? '' : FX.steps[S.step + 1];
     return `<div class="clock">
       <span>🕖 Giờ mô phỏng: <b>Thứ Năm ${api.now()}</b> · Hạn quyết định: 20:00</span>
-      <button class="btn small" data-act="wait" ${last ? 'disabled' : ''}>⏩ Chờ thêm (tới ${next})</button>
+      <span>
+        <button class="btn small" data-act="wait" ${last ? 'disabled' : ''}>⏩ Chờ thêm (tới ${next})</button>
+        <button class="btn small" data-act="finish-without-buy">Kết thúc lượt · chưa mua</button>
+      </span>
     </div>`;
   }
 
@@ -268,6 +271,8 @@
           <li class="${api.fits(f) ? '' : 'no'}">${api.fits(f) ? 'Hợp khung giờ, đến trước 10:30' : 'Không hợp khung giờ'}</li>
           <li class="${o.price <= FX.budget ? '' : 'no'}">${o.price <= FX.budget ? 'Trong ngân sách' : 'Vượt ngân sách'}</li>
         </ul>`;
+    } else if (o.type === 'decline') {
+      body = `<div class="banner info"><b>Bạn đã kết thúc lượt lúc ${o.at}.</b> Bạn chưa mua vé trong phương án này.</div>`;
     } else {
       body = `<div class="banner warn"><b>Đã 20:00 · hết thời gian quyết định.</b> Bạn chưa mua vé trong phương án này.</div>`;
     }
@@ -309,15 +314,20 @@
   }
 
   // ---- Actions ----
+  function finish(outcome, message) {
+    S.outcome = outcome;
+    log(message);
+    if (Opt.onFinish) Opt.onFinish(api);
+    S.view = 'result';
+  }
+
   function advance() {
     if (S.step >= FX.steps.length - 1) return;
     S.step++;
     log(`Chờ thêm → ${api.now()}`);
     if (Opt.onTick) Opt.onTick(api);
     if (S.step === FX.steps.length - 1 && !S.outcome) {
-      S.outcome = { type: 'timeout' };
-      S.view = 'result';
-      log('Hết giờ, chưa mua');
+      finish({ type: 'timeout' }, 'Hết giờ, chưa mua');
     }
   }
 
@@ -325,6 +335,10 @@
     start() { S.view = 'main'; log('Bắt đầu'); },
     reset() { location.reload(); },
     wait() { advance(); },
+    'finish-without-buy'() {
+      if (S.view !== 'main' && S.view !== 'confirm') return;
+      finish({ type: 'decline', at: api.now() }, 'Chủ động kết thúc lượt, chưa mua');
+    },
     refresh() { refresh(); },
     forecast() { S.forecastAt = api.now(); log('Mở dự báo giá'); },
     'forecast-close'() { S.forecastAt = null; log('Đóng dự báo giá'); },
@@ -341,10 +355,8 @@
       const f = api.flight(S.sel);
       const hold = Opt.holdFor ? Opt.holdFor(f.id, api) : null;
       if (!hold && f.seats <= 0) return;
-      S.outcome = { type: 'buy', id: f.id, price: hold ? hold.price : api.price(f), at: api.now(), viaHold: !!hold };
-      log(`Xác nhận mua ${f.id} · ${fmt(S.outcome.price)}`);
-      if (Opt.onBuy) Opt.onBuy(api);
-      S.view = 'result';
+      const price = hold ? hold.price : api.price(f);
+      finish({ type: 'buy', id: f.id, price, at: api.now(), viaHold: !!hold }, `Xác nhận mua ${f.id} · ${fmt(price)}`);
     }
   };
 

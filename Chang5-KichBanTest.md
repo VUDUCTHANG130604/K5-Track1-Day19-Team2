@@ -13,67 +13,63 @@
 
 | Phiên | Tester (người đã phỏng vấn ngày 17) | Facilitator | Thứ tự | Link mở (tắt `notes=1` khi đưa máy) |
 |---|---|---|---|---|
-| 1 | P01 | Bùi Mạnh Linh | A → B → C | `app.html?opt=A&order=ABC&i=0` |
-| 2 | P02 | Bùi Mạnh Linh | B → C → A | `app.html?opt=B&order=BCA&i=0` |
-| 3 | P03 | Vũ Đức Thắng | C → A → B | `app.html?opt=C&order=CAB&i=0` |
+| 1 | P01 | Bùi Mạnh Linh | A → B → C | [Mở lượt 1](prototype/app.html?opt=A&order=ABC&i=0) |
+| 2 | P02 | Bùi Mạnh Linh | B → C → A | [Mở lượt 2](prototype/app.html?opt=B&order=BCA&i=0) |
+| 3 | P03 | Vũ Đức Thắng | C → A → B | [Mở lượt 3](prototype/app.html?opt=C&order=CAB&i=0) |
 
 > Nhóm có 2 thành viên nên Linh dẫn 2 phiên (P01, P02 đều do Linh phỏng vấn ngày 17). Nếu cần, người còn lại ngồi ghi chép, không lên tiếng.
 
 ## 2. Chuẩn bị trước mỗi phiên (2 phút)
 
-- [ ] Mở link đúng thứ tự của tester, **không có `notes=1`**. Màn hình đang ở trang “Tình huống”.
-- [ ] Bản in hoặc tab riêng của **phiếu ghi** (mục 6) và annotation (Chặng 4, mục 4) trên máy facilitator.
-- [ ] Đồng hồ bấm giờ 20 phút.
-- [ ] Xin phép ghi âm hoặc ghi màn hình.
-- [ ] Facilitator ngồi lệch phía sau. Tester tự cầm chuột.
+- [x] Mở link đúng thứ tự của tester, **không có `notes=1`**. Màn hình đang ở trang “Tình huống”.
+- [x] Bản in hoặc tab riêng của **phiếu ghi** (mục 8) và annotation (Chặng 4, mục 4) trên máy facilitator.
+- [x] Đồng hồ bấm giờ 20 phút.
+- [x] Xin phép ghi âm hoặc ghi màn hình.
+- [x] Facilitator ngồi lệch phía sau. Tester tự cầm chuột.
 
 ## 3. Lịch một phiên 20 phút
 
 | Phút | Việc | Facilitator nói / làm |
 |---|---|---|
-| 0–1 | Mở đầu | Đọc **Lời mở đầu** (mục 4) |
-| 1–3 | Context Question | Hỏi **một** câu (mục 4). Nghe, ghi lại, không đào sâu quá 2 phút |
-| 3–4 | Giao nhiệm vụ | Đọc **Outcome Task** (mục 4). Đưa máy |
-| 4–8 | Phương án thứ 1 | Im lặng quan sát, ghi 7 hành vi. Sau khi tester tới màn “Kết thúc”, hỏi **câu sau mỗi phương án** |
-| 8–12 | Phương án thứ 2 | Như trên |
-| 12–16 | Phương án thứ 3 | Như trên |
-| 16–20 | Hỏi so sánh | Các câu **trade-off** (mục 5). Cảm ơn và kết thúc |
+| 0–2 | Mở đầu, hỏi bối cảnh và giao nhiệm vụ | Đọc lời mở đầu, hỏi một câu bối cảnh và giao nhiệm vụ một lần trước khi đưa máy. Dành phần lớn thời gian cho người thử trả lời. |
+| 2–14 | Thử ba phương án | Lượt 1 từ phút 2 đến 6, lượt 2 từ 6 đến 10, lượt 3 từ 10 đến 14. Quan sát và ghi hành vi trong từng lượt. Nếu còn thời gian, dùng một câu hỏi ngắn sau lượt trong cùng khung 4 phút. |
+| 14–18 | Hỏi so sánh | Hỏi các câu về phương án chọn, mức quyền giao cho hệ thống và đánh đổi. |
+| 18–20 | Hoàn thiện Feedback Note | Rà lại dữ kiện và điền bốn tầng trong phiếu. |
 
-Nếu một phương án vượt 5 phút mà tester vẫn chưa tới màn kết thúc, ghi lại họ đang mắc ở đâu rồi nói: *“Mình chuyển sang phương án tiếp theo nhé”*. Kẹt quá lâu cũng là dữ liệu.
+Nếu hết thời lượng của lượt mà tester còn mắc, ghi màn hình cuối và lý do chuyển lượt. Nếu chính tester quyết định dừng, ghi “chủ động kết thúc chưa mua” và mốc giờ.
 
 ## 4. Lời thoại dẫn nhập
 
 ### Lời mở đầu
 
-> “Cảm ơn bạn đã quay lại. Hôm nay mình không hỏi lại chuyện đặt vé như lần trước mà nhờ bạn thử ba phương án thiết kế cho một app đặt vé. Mình đang thử thiết kế chứ không thử bạn, nên không có thao tác nào là sai. Nếu được, bạn vừa làm vừa nói ra những gì mình đang nghĩ. Mình sẽ ít nói để không ảnh hưởng tới bạn. Mình xin phép ghi âm để ghi chép cho chính xác nhé?”
+> “Cảm ơn bạn đã quay lại. Hôm nay mình thử ba thiết kế đặt vé. Bạn cứ thao tác theo cách của mình và nói ra điều đang nghĩ. Mình xin phép ghi âm để ghi chép chính xác nhé?”
 
 ### Relevant Context Question (tối đa 2 phút)
 
-> **“Gần đây bạn có từng gặp khó khăn khi đặt vé máy bay cho một chuyến có lịch cố định mà phân vân nên mua ngay hay chờ giá tốt hơn không?”**
+> **“Nếu từng gặp tình huống này, bạn kể lại một lần gần đây phải chọn mua ngay hay chờ khi tự đặt vé máy bay cho chuyến có lịch cố định được không?”**
 
-- Nếu **có**: chỉ hỏi thêm một câu neo — *“Lần gần nhất là chuyến nào, lúc đó bạn đã làm gì?”* Ghi nguyên văn.
-- Nếu **không**: ghi “chưa trải qua bối cảnh”. Vẫn cho thử để tìm chỗ tương tác bị gãy, nhưng **không dùng phản hồi của họ làm căn cứ cho giá trị giải pháp**.
-- Không nhắc lại câu chuyện ngày 17 để gợi ý câu trả lời.
+Ghi nguyên văn ví dụ người thử kể. Nếu người thử chưa trải qua bối cảnh, ghi rõ và dùng lượt thử đó để tìm chỗ vướng trong tương tác.
 
-### Outcome Task (đọc nguyên văn, giống hệt cho cả A/B/C)
+### Outcome Task (dùng chung cho A/B/C)
 
-> **“Trong tình huống trên màn hình, bạn hãy thử dùng từng phương án để có được một vé máy bay TP.HCM → Hà Nội đến kịp trước 10:30 sáng thứ Bảy, trong ngân sách của bạn, và chốt quyết định trước 20:00 tối nay. Mua lúc nào hay có chờ không là do bạn quyết, cứ làm như bạn đang đặt vé thật. Khi màn hình báo kết thúc một phương án, bạn chuyển sang phương án tiếp theo.”**
+> **“Hãy thử từng phương án để tìm vé TP.HCM đi Hà Nội đến chậm nhất 10 giờ 30 sáng thứ Bảy trong ngân sách trên màn hình. Bạn tự quyết định mua ngay hay chờ và chốt trước 20 giờ tối nay. Khi một lượt kết thúc, chuyển sang phương án tiếp theo.”**
 
 **Không** nói các câu như: “bấm Chờ thêm để xem giá giảm”, “bật theo dõi đi”, “cấp quyền giữ chỗ ở bên phải”, “nhớ làm mới giá”.
 
 ## 5. Câu hỏi sau thao tác
 
-### Sau mỗi phương án (khoảng 30 giây, hỏi giống nhau ở A/B/C)
+### Sau mỗi phương án (tối đa 30 giây nếu còn thời gian trong lượt)
 
 1. *“Vừa rồi bạn chốt (hoặc không chốt) vào lúc nào? Điều gì khiến bạn quyết định lúc đó?”*
 2. *“Lúc [thời điểm tester vừa thấy thông báo / chỗ giữ / giá mới], bạn nghĩ chiếc vé đang ở tình trạng nào?”* (kiểm tra mental model, chỉ hỏi khi tester đã đi qua khoảnh khắc đó)
 
-### Sau cả ba phương án (trade-off, khoảng 4 phút)
+### Sau cả ba phương án (14–18 phút)
 
-1. *“Nếu ngày mai bạn phải đặt vé thật cho chuyến này, bạn sẽ dùng phương án nào?”*
-2. *“Chọn phương án đó thì bạn chấp nhận bỏ qua điều gì của hai phương án còn lại?”*
-3. *“Ở phương án nào bạn thấy mình phải để ý nhiều nhất? Ở phương án nào bạn thấy ít chắc chắn nhất về điều đang xảy ra?”*
-4. *“Có lúc nào bạn muốn dừng hay quay lại một việc hệ thống đã làm không? Lúc đó bạn đã làm gì?”*
+1. *“Nếu đặt vé thật cho chuyến này, bạn sẽ chọn A, B hay C? Điều gì trong lượt thử khiến bạn chọn phương án đó?”*
+2. *“Bạn muốn tự làm khâu nào và sẵn sàng giao cho hệ thống làm khâu nào?”*
+3. *“Ở phương án đó, điều gì khiến bạn còn lấn cấn hoặc phải chú ý thêm?”*
+
+Nếu người thử chưa nói rõ sự đánh đổi, hỏi thêm trong khung phút 14–18: *“Để có được điều bạn coi trọng ở phương án này, bạn chấp nhận bỏ qua điều gì?”*
 
 **Cấm hỏi:** “Bạn có thích không?”, “Phương án C tiện hơn đúng không?”, “Bạn có dùng app này không?”, “Bạn có trả tiền cho tính năng này không?”.
 
@@ -83,7 +79,7 @@ Ghi **hành vi trước, diễn giải sau**: ghi mốc giờ mô phỏng (19:00
 
 | # | Hành vi | Cụ thể với prototype này | A | B | C |
 |---|---|---|---|---|---|
-| 1 | **First Action** | Thứ bấm đầu tiên sau “Bắt đầu”: bảng chuyến (Chọn), Xem dự báo, Chờ thêm, hay ô bên phải (Sổ kiểm tra / Bật theo dõi / Cấp quyền)? | | | |
+| 1 | **First Action** | Sau “Bắt đầu”, ghi vùng người thử nhìn đầu tiên nếu quan sát được và thành phần họ bấm đầu tiên, chẳng hạn bảng chuyến, Xem dự báo hoặc ô điều khiển bên phải. | | | |
 | 2 | **Hesitation** (> 3 giây) | Dừng ở đâu: ô ngưỡng giá, checklist cấp quyền, nút “Chờ thêm”, màn xác nhận khi giá đổi, đồng hồ đếm ngược? | | | |
 | 3 | **Evidence Read / Ignored** | Có đọc badge “Độ tin cậy: Trung bình”, biểu đồ 14 ngày, dòng “Giá lúc 19:10, có thể đã thay đổi”, dòng “Không trừ tiền / Không tự mua”, ô so sánh giá giữ và giá công khai không? | | | |
 | 4 | **Misunderstanding** | B: nói “được giữ rồi” khi thấy thông báo. C: nói “nó mua rồi” khi thấy chỗ giữ. A: tưởng bảng tự cập nhật giá. Dự báo: coi là chắc chắn giảm | | | |
@@ -97,7 +93,7 @@ Ghi **hành vi trước, diễn giải sau**: ghi mốc giờ mô phỏng (19:00
 |---|---|
 | Có chờ không? | Ở mỗi phương án: mua ngay lúc 19:00 (thường V01) hay bấm “Chờ thêm” ít nhất một lần |
 | Trao quyền tới đâu? | A: số lần làm mới. B: có bật theo dõi / sửa ngưỡng không. C: có cấp quyền không, đọc checklist bao lâu |
-| Kết quả | Mua chuyến nào, giá nào, lúc mấy giờ, hay hết giờ chưa mua (lấy từ màn “Kết thúc”) |
+| Kết quả | Ghi từ màn “Kết thúc”: mua chuyến nào, giá và giờ mô phỏng, hoặc chủ động kết thúc chưa mua / hết giờ chưa mua. |
 
 ## 7. Quy tắc điều phối
 
@@ -120,7 +116,7 @@ Mỗi lần dùng câu cứu hộ, ghi vào cột **Help Needed** của phương
 
 ## 8. Phiếu ghi Feedback Note (mỗi facilitator một bản, dùng ở Chặng 6)
 
-Sao chép thành `feedback/<mã-SV>-P0x.md`.
+Lưu phiếu theo mã người điều phối trong `prototype-feedback-<mã-SV>.md` ở thư mục gốc. Nếu một người điều phối nhiều phiên, giữ từng phiên ở một mục riêng.
 
 ```markdown
 # Feedback Note — P0x · Facilitator: <tên> (<mã SV>)
@@ -165,4 +161,12 @@ Sao chép thành `feedback/<mã-SV>-P0x.md`.
 - [x] 7 hành vi quan sát được cụ thể hoá cho prototype này
 - [x] Thứ tự luân phiên cho 3 tester và phân công facilitator
 - [x] Phiếu ghi Feedback Note tách fact và diễn giải
-- [ ] Nhóm đọc thử lời thoại một lần, bấm giờ xem có vừa 20 phút không
+- [ ] Nhóm diễn tập trọn phiên và ghi thời điểm kết thúc thực tế của bốn khối.
+
+Khi tổng duyệt, bấm giờ từ lời mở đầu. Ghi mốc kết thúc bốn khối dự kiến ở phút 2, 14, 18 và 20 vào hàng dưới. Nếu có khối vượt giờ, ghi phần cần rút gọn trước khi thử lại.
+
+| Người diễn tập · ngày | Mở đầu và nhiệm vụ | Ba lượt | So sánh | Ghi phiếu | Chỗ cần rút gọn |
+|---|---|---|---|---|---|
+| Chờ nhóm ghi | | | | | |
+
+Phiếu P01 và P02 ghi thời lượng “hơn 10 phút” cho hai phiên đã làm. [Phiếu P01 và P02](prototype-feedback-2A202603539.md)
